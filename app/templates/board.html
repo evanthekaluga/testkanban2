@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-2 mb-3">
+  <div class="col-12 col-xl-7">
+    <div class="card card-body">
+      <div class="d-flex gap-2 flex-wrap">
+        <input id="q" class="form-control" placeholder="Поиск (title/description)..." style="max-width: 360px;">
+
+        <select id="project" class="form-select" style="max-width: 220px;"></select>
+
+        <select id="assignee" class="form-select" style="max-width: 220px;">
+          <option value="">Исполнитель (любой)</option>
+        </select>
+
+        <select id="priority" class="form-select" style="max-width: 200px;">
+          <option value="">Приоритет (любой)</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+          <option value="critical">critical</option>
+        </select>
+
+        <input id="tag" class="form-control" placeholder="Тег" style="max-width: 200px;">
+
+        <button class="btn btn-outline-primary" onclick="Kanban.reload()">Применить</button>
+      </div>
+      <div class="text-muted small mt-2">Drag&drop сохраняет статус и порядок; WIP подсветится при превышении.</div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-5">
+    <div class="card card-body">
+      <div class="d-flex gap-2 flex-wrap">
+        <select id="newColumn" class="form-select" style="max-width: 220px;">
+          {% for c in columns %}
+            <option value="{{ c.id }}">{{ c.name }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-success" onclick="Kanban.openCreate()">Создать задачу</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="board" class="kanban-board"></div>
+
+<div class="modal fade" id="taskModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="taskModalTitle">Задача</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="taskId">
+
+        <div class="mb-3">
+          <label class="form-label">Название</label>
+          <input class="form-control" id="taskTitle">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Описание</label>
+          <textarea class="form-control" id="taskDescription" rows="6"></textarea>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-12 col-md-4">
+            <label class="form-label">Проект</label>
+            <select class="form-select" id="taskProject"></select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label">Исполнитель</label>
+            <select class="form-select" id="taskAssignee"></select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label">Приоритет</label>
+            <select class="form-select" id="taskPriority">
+              <option value="low">low</option>
+              <option value="medium" selected>medium</option>
+              <option value="high">high</option>
+              <option value="critical">critical</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-2 mt-2">
+          <div class="col-12 col-md-4">
+            <label class="form-label">Дедлайн</label>
+            <input type="date" class="form-control" id="taskDueDate">
+          </div>
+          <div class="col-12 col-md-8">
+            <label class="form-label">Теги (через запятую)</label>
+            <input class="form-control" id="taskTags" placeholder="backend, urgent, ...">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
+        <button class="btn btn-primary" onclick="Kanban.saveTask()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h5 class="mb-3">Архив</h5>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead>
+        <tr>
+          <th>ID</th><th>Заголовок</th><th>Колонка</th><th>Проект</th><th>Дедлайн</th><th>Обновлено</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tasks %}
+        <tr>
+          <td>{{ t.id }}</td>
+          <td>{{ t.title }}</td>
+          <td>{{ t.column.name }}</td>
+          <td>{{ t.project.name if t.project else '' }}</td>
+          <td>{{ t.due_date if t.due_date else '' }}</td>
+          <td>{{ t.updated_at }}</td>
+          <td><button class="btn btn-outline-primary btn-sm" onclick="Kanban.unarchive({{ t.id }})">Вернуть</button></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
